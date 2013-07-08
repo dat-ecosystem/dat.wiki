@@ -87,6 +87,9 @@ without resending data, or having multiple key sequences (as you would have to w
 It's also possible to quickly group the dataset into various sized subsets,
 just by selecting items that have shared prefixes. This property could be used to implement bittorrent style replication, where the data set is partially replicated from different peers in parallel.
 
+The downside of merkle trees is that updates are not likely to arrive in order,
+(or in an order!) so it's of limited use for real-time data.
+
 ### couchdb
 
 I'm not very deep on couch db. Can any one help here?
