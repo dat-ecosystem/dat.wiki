@@ -1,5 +1,11 @@
 Dat recipes:
 
+install dat + ldjson-csv (for converting csvs into line delimited json)
+
+```sh
+npm install dat ldjson-csv
+```
+
 make a new empty dat store:
 
 ```sh
