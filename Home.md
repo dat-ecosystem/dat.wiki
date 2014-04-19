@@ -1,27 +1,14 @@
-Dat recipes:
+Random notes:
 
-install dat + ldjson-csv (for converting csvs into line delimited json)
+## Building dat on windows
 
-```sh
-npm install dat ldjson-csv
-```
+(doesn't apply to pre-build binaries)
 
-make a new empty dat store:
+- install http://xdissent.github.io/ievms/
+- in the new VM install nodejs and the gyp dependencies: https://github.com/TooTallNate/node-gyp#installation
+  - visual studio express
+  - python 2.x
+  - git for windows
+- use the 'git shell' instead of CMD.exe
 
-```sh
-mkdir my-dat-store
-cd my-dat-store
-dat init
-```
-
-import airline on-time performance flight data for a given year into a dat store:
-
-```sh
-curl http://stat-computing.org/dataexpo/2009/1988.csv.bz2 | bzip2 -d | ldjson-csv | dat
-```
-
-import local csv file into a dat store:
-
-```
-cat csv | ldjson-csv | dat
-```
+now compiling leveldown should work
