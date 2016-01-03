@@ -92,4 +92,18 @@ The downside of merkle trees is that updates are not likely to arrive in order,
 
 ### couchdb
 
-I'm not very deep on couch db. Can any one help here?
+couchdb stores a sequence of updates in the order they are received on that node. (this is different to scuttlebutt, where every peer preserves the order of updates per node) when two peers connect, they request the list of updates since the last time they connected. Each peer sends a stream of `(sequence, id, revision)` tuples. If a node does not have a given revision they request it.
+
+The upside of the couchdb protocol is that if nothing has changed since you last connected then you do not need to send very much data, but when you connect to a given node for the first time, they must send you all the revisions, even if you already learned about them from another node. This means couchdb works best when the network is hubbish - there are a small number of nodes that you usually connect to.
+
+Couchdb has revisions per document, but it could be simplified to having immutable documents, and then it could just send `(sequence, hash)` tuples, this would make replication more predictable.
+
+http://dataprotocols.org/couchdb-replication/
+
+### Tribbler
+
+Tribbler is a replication protocol for gossip networks. tribbler replicates sets, unlike most of the above protocols, updates arrive in a random(ish) order. when two tribbler peers connect, they get the records for the last month, hash them and put them in a bloom filter. When they receive the remote bloom filter, they check if they have any records not in the filter, and send those. sometimes there are false positives, in which case they will not send the false positives even though the remote doesn't have that record. Tribbler mitigates this problem by creating a new bloom filter with a random seed each connection, so it's unlikely that the false positives in two runs will be the same.
+
+Tribbler is good when the data does not need to be in any particular order, but if messages are ordered, say, replies in a forum, then it's a bit awkward because it does not guarantee that you have everything in a given dataset.
+
+http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.106.9813&rep=rep1&type=pdf
