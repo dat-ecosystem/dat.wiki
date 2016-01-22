@@ -107,3 +107,7 @@ Tribbler is a replication protocol for gossip networks. tribbler replicates sets
 Tribbler is good when the data does not need to be in any particular order, but if messages are ordered, say, replies in a forum, then it's a bit awkward because it does not guarantee that you have everything in a given dataset.
 
 http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.106.9813&rep=rep1&type=pdf
+
+### camlistore
+
+Camlistore has bruteforce replication. It's extremely simple but inefficient. A client requests a list of all hashes from the server, and then the client requests everything they are missing. This is sends a lot of redundant information, but will certainly work. It would be less inefficient when the client database is empty, because that in that case any protocol will need to send everything. In cases where the dataset is small this may be acceptable, or when replications are infrequent. This approach is worth considering as a baseline to measure other replication protocols against.
